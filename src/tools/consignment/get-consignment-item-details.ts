@@ -33,7 +33,7 @@ const getConsignmentItemDetails = {
         const { data } = GetConsignmentItemDetailsOutputSchema.parse(await response.json());
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }

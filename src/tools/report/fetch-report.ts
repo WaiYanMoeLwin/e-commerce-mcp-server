@@ -49,6 +49,6 @@ export async function fetchReport<T extends ReportData>(
     const data = { ...report, items: report.items.slice(0, limit), totalItems: report.items.length };
     return {
         content: [{ type: 'text', text: JSON.stringify(data) }],
-        structuredData: data,
+        structuredContent: data,
     };
 }

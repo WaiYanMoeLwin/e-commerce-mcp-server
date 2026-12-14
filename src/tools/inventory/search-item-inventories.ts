@@ -55,7 +55,7 @@ const searchItemInventories = {
         const { data } = SearchItemInventoriesOutputSchema.parse(await response.json());
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }

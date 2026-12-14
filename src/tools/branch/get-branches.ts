@@ -64,7 +64,7 @@ const getBranches = {
         const data = GetBranchesOutputSchema.parse(await response.json());
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }

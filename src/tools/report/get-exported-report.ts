@@ -49,7 +49,7 @@ const getExportedReport = {
         const data = { filename, url, expiresInMinutes: DOWNLOAD_TTL_MINUTES };
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }

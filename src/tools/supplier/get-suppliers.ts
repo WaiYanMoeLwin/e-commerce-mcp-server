@@ -52,7 +52,7 @@ const getSuppliers = {
         const data = GetSuppliersOutputSchema.parse(await response.json());
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }

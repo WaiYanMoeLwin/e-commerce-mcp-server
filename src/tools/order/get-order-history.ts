@@ -68,7 +68,7 @@ const getOrderHistory = {
         const data = GetOrderHistoryOutputSchema.parse(await response.json());
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }

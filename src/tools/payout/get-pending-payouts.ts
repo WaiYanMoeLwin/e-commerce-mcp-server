@@ -75,7 +75,7 @@ const getPendingPayouts = {
         };
         return {
             content: [{ type: 'text', text: JSON.stringify(data) }],
-            structuredData: data,
+            structuredContent: data,
         };
     }
 }
