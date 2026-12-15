@@ -5,12 +5,9 @@ import { getDownload } from '@/utils/downloads.js';
 import logger from '@/utils/logger.js';
 import tokenUtils from '@/utils/token.js';
 import { toNodeHandler } from '@modelcontextprotocol/node';
-import { McpServer, createMcpHandler } from '@modelcontextprotocol/server';
+import { createMcpHandler } from '@modelcontextprotocol/server';
 import Fastify from 'fastify';
 import { authorizationServerError } from './utils/server.js';
-
-const mcpServer: McpServer = buildMcpServer(tools);
-const mcpHandler = toNodeHandler(createMcpHandler(() => mcpServer));
 
 const app = Fastify({ logger: false });
 
@@ -71,6 +68,7 @@ app.addHook('onResponse', async (req, reply) => {
 
 app.post('/mcp', async (req, reply) => {
   reply.hijack();
+  const mcpHandler = toNodeHandler(createMcpHandler(() => buildMcpServer(tools)));
   try {
     await mcpHandler(req.raw as any, reply.raw, req.body);
   } catch (error) {
