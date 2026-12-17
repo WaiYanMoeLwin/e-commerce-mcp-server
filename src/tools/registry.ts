@@ -21,6 +21,8 @@ import { getPendingPayouts } from '@/tools/payout/get-pending-payouts.js';
 import { getItemCategories } from '@/tools/product-categories/get-item-categories.js';
 import { getItemById } from '@/tools/product/get-item-by-id.js';
 import { getItems } from '@/tools/product/get-items.js';
+import { deleteItem } from '@/tools/product/delete-item.js';
+import { setVariantArchived } from '@/tools/product/set-variant-archived.js';
 import { getBestItemSellerReport } from '@/tools/report/get-best-item-seller-report.js';
 import { getBranchSalesReport } from '@/tools/report/get-branch-sales-report.js';
 import { getDailySalesReport } from '@/tools/report/get-daily-sales-report.js';
@@ -35,6 +37,8 @@ export const tools = [
     // Product management tools
     getItems,
     getItemById,
+    setVariantArchived,
+    deleteItem,
 
     // Product Category management tools
     getItemCategories,
