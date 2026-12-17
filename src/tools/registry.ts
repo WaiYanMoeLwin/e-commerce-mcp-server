@@ -5,6 +5,8 @@ import { cancelConsignmentRequests } from '@/tools/consignment/cancel-consignmen
 import { reviewConsignmentRequests } from '@/tools/consignment/review-consignment-requests.js';
 import { getItemMovementLogs } from '@/tools/inventory/get-item-movement-logs.js';
 import { searchItemInventories } from '@/tools/inventory/search-item-inventories.js';
+import { changeStock } from '@/tools/inventory/change-stock.js';
+import { moveVariantLocation } from '@/tools/inventory/move-variant-location.js';
 import { getOrderDetails } from '@/tools/order/get-order-details.js';
 import { getOrderHistory } from '@/tools/order/get-order-history.js';
 import { getOrders } from '@/tools/order/get-orders.js';
@@ -12,6 +14,8 @@ import { cancelOrder } from '@/tools/order/cancel-order.js';
 import { reviewOrderPayment } from '@/tools/order/review-order-payment.js';
 import { updateOrderStatus } from '@/tools/order/update-order-status.js';
 import { getPayoutDetails } from '@/tools/payout/get-payout-details.js';
+import { approvePayouts } from '@/tools/payout/approve-payouts.js';
+import { createPayout } from '@/tools/payout/create-payout.js';
 import { getPayouts } from '@/tools/payout/get-payouts.js';
 import { getPendingPayouts } from '@/tools/payout/get-pending-payouts.js';
 import { getItemCategories } from '@/tools/product-categories/get-item-categories.js';
@@ -45,6 +49,8 @@ export const tools = [
     // Inventory management tools
     getItemMovementLogs,
     searchItemInventories,
+    changeStock,
+    moveVariantLocation,
 
     // Order management tools
     getOrders,
@@ -64,6 +70,8 @@ export const tools = [
     getPendingPayouts,
     getPayouts,
     getPayoutDetails,
+    createPayout,
+    approvePayouts,
 
     // Reporting tools
     getDailySalesReport,

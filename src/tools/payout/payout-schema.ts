@@ -1,4 +1,19 @@
+import { fetchProfile } from '@/backend/profile.js';
+import { backendError, refusal } from '@/tools/write-guard.js';
 import { z } from 'zod';
+
+// The backend only lets these roles create and approve payouts. Checking first means
+// other accounts get a clear answer instead of a preview that would fail on confirm.
+const PAYOUT_WRITE_ROLES = ['PRIMARY_ADMIN', 'ADMIN'];
+
+export async function requirePayoutRole(ctx: any) {
+    const { profile, response } = await fetchProfile(ctx);
+    if (!profile) return backendError('checking your account', response);
+    if (profile.isActive === false || !PAYOUT_WRITE_ROLES.includes(profile.role)) {
+        return refusal(`Your account (${profile.role}) is not allowed to create or approve payouts; only admins can.`);
+    }
+    return null;
+}
 
 // The backend returns full supplier records here, including passwords and bank details,
 // so only the fields listed in these schemas may pass through
@@ -18,6 +33,7 @@ export const PayoutSummarySchema = z.object({
 export const SUMMARY_DESCRIPTION = 'In summary, totalNetCost is the amount paid to the partner (totalCost minus withholding tax, wht) and totalNetPrice is what customers paid for the items.';
 
 export const PayoutOrderItemSchema = z.object({
+    orderItemId: z.string().nullish().describe('Pass these to createPayout'),
     orderId: z.string(),
     orderNo: z.string().nullish(),
     orderDate: z.string().nullish(),
