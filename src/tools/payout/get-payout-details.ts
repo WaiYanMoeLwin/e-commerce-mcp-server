@@ -16,7 +16,7 @@ const getPayoutDetails = {
     description: 'Get one payout, including the sold items it covers and who approved, rejected or cancelled it. '
         + `${SUMMARY_DESCRIPTION} To look up a payout code, search for it with getPayouts first.`,
     inputSchema: GetPayoutDetailsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetPayoutDetailsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const response = await fetchBackendService(`/payout/${args.payoutId}`, new URLSearchParams(), {

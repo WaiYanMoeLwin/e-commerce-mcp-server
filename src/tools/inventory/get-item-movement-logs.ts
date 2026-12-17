@@ -68,7 +68,7 @@ const getItemMovementLogs = {
         + 'Online orders reduce it at reserve, not at sell. '
         + 'Transfers are always logged as 1 unit, whatever quantity was moved.',
     inputSchema: GetItemMovementLogsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetItemMovementLogsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const { itemId, ...filters } = args;

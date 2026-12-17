@@ -19,7 +19,7 @@ app.get('/.well-known/oauth-protected-resource', async (_req, reply) => {
     const meta = {
         resource: `${config.MCP_RESOURCE}/mcp`,
         authorization_servers: [`${config.AUTH_ISSUER}`],
-        scopes_supported: ['read'],
+        scopes_supported: ['read', 'write'],
     }
     reply.send(meta)
 })
@@ -39,8 +39,7 @@ app.addHook('onRequest', async (req, reply) => {
         }
         const token = authHeader.replace('Bearer ', '').trim();
 
-        const { jwk } = await fetch(`${config.AUTH_ISSUER}/api/v1/oauth2/jwks`).then(res => res.json() as any);
-        const payload = await tokenUtils.verifyJWK(token, jwk);
+        const payload = await tokenUtils.verifyAccessToken(token);
         logger.info(`JWT payload: ${JSON.stringify(payload)}`);
 
         if (!payload) {
@@ -54,6 +53,8 @@ app.addHook('onRequest', async (req, reply) => {
                 userId: payload.sub,
                 role: payload.role,
                 site: payload.site || undefined,
+                // OAuth scopes are a space-separated string; write tools require 'write'
+                scopes: typeof payload.scope === 'string' ? payload.scope.split(' ').filter(Boolean) : [],
             },
         }
     } catch (error) {

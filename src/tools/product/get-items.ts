@@ -70,7 +70,7 @@ const getItems = {
     title: 'Get Items',
     description: 'Get a list of items with pagination support',
     inputSchema: GetItemsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetItemsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         // The stock, branch and zone filters only work when stock is requested

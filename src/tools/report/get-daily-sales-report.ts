@@ -27,7 +27,7 @@ const getDailySalesReport = {
     description: 'Get sales and order counts per day for completed orders, with the total for the period. '
         + 'Sales are what customers paid, after discounts and including shipping fees. Use this for overall sales questions.',
     inputSchema: GetDailySalesReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetDailySalesReportInputSchema>, extra: any) =>
         fetchReport('/report/dailySales', args, GetDailySalesReportOutputSchema, extra),
 }

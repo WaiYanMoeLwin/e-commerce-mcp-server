@@ -75,7 +75,7 @@ const getItemById = {
     title: 'Get Item By ID',
     description: 'Get item details by item ID, including variants and stock per branch',
     inputSchema: GetItemByIdInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetItemByIdInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const { itemId, ...filters } = args;

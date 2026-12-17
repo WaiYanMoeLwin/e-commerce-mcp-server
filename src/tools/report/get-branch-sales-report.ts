@@ -33,7 +33,7 @@ const getBranchSalesReport = {
     description: 'Get sales, cost and order counts per branch and zone for completed orders. '
         + 'Sales exclude order discounts and shipping fees. Gross profit is totalSales minus totalCost.',
     inputSchema: GetBranchSalesReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetBranchSalesReportInputSchema>, extra: any) =>
         fetchReport('/report/branchSales', args, GetBranchSalesReportOutputSchema, extra),
 }

@@ -47,7 +47,7 @@ const getVariantItemReport = {
     description: 'Get current stock per item, broken down by variant, branch and zone, with pagination support. '
         + 'This is a stock report, not a sales report. Filtering by branch or zone leaves out items with no stock there.',
     inputSchema: GetVariantItemReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetVariantItemReportInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         // Without this the backend returns no stock

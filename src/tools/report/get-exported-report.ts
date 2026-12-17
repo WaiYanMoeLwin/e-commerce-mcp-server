@@ -18,7 +18,7 @@ const getExportedReport = {
     description: `Export a report as an Excel or PDF file. Returns a download link that works for ${DOWNLOAD_TTL_MINUTES} minutes; give it to the user. `
         + 'To answer questions about the numbers, use the other report tools instead.',
     inputSchema: GetExportedReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetExportedReportInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         // ITEM_SALES has no stock without isGetStock

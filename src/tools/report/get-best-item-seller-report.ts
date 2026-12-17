@@ -39,7 +39,7 @@ const getBestItemSellerReport = {
     description: 'Get the best-selling items for completed orders, with sales, cost and profit. '
         + 'An item sold in several branches or zones has one row for each. Sales and profit exclude order discounts and shipping fees.',
     inputSchema: GetBestItemSellerReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetBestItemSellerReportInputSchema>, extra: any) =>
         fetchReport('/report/bestItemSeller', args, GetBestItemSellerReportOutputSchema, extra),
 }

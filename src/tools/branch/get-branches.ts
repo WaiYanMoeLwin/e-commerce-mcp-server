@@ -40,7 +40,7 @@ const getBranches = {
     description: 'Get the shop\'s branches with their contact details and zones (stock locations). '
         + 'Use this to find the branchId and zoneId that other tools need. The branch with code ONLINE is the online store.',
     inputSchema: GetBranchesInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetBranchesInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

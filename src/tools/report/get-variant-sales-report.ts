@@ -34,7 +34,7 @@ const getVariantSalesReport = {
     description: 'Get sales per item variant for completed orders. '
         + 'Sales exclude order discounts and shipping fees. totalOrders is a number of orders, not units sold.',
     inputSchema: GetVariantSalesReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetVariantSalesReportInputSchema>, extra: any) =>
         fetchReport('/report/variantSales', args, GetVariantSalesReportOutputSchema, extra),
 }

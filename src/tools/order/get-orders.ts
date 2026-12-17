@@ -31,7 +31,7 @@ const getOrders = {
     title: 'Get Orders',
     description: 'Get a list of paid orders with pagination support. To filter by date or branch, use getOrderHistory.',
     inputSchema: GetOrdersInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetOrdersInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

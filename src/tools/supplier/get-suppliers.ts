@@ -28,7 +28,7 @@ const getSuppliers = {
     description: 'Get a list of staff and partner accounts with their role, branch and contact details, with pagination support. '
         + 'To find a partner by name or get a partnerId for other tools, set role to PARTNER and look through the results.',
     inputSchema: GetSuppliersInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetSuppliersInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

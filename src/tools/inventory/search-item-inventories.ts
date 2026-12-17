@@ -32,7 +32,7 @@ const searchItemInventories = {
     description: 'Get the stock of specific variants in one branch and zone. '
         + 'Variants with no stock record there are left out of the result. To see one item across all branches, use getItemById.',
     inputSchema: SearchItemInventoriesInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof SearchItemInventoriesInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams({

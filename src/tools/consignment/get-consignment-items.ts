@@ -33,7 +33,7 @@ const getConsignmentItems = {
     description: 'Get a list of consignment requests (items partners ask the shop to sell) with pagination support. '
         + 'statusCount counts requests per status and ignores the search and status filters.',
     inputSchema: GetConsignmentItemsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetConsignmentItemsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

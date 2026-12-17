@@ -15,7 +15,7 @@ const getOrderDetails = {
     title: 'Get Order Details',
     description: 'Get order details by order ID, including shipping, payment and status history. To look up an order number, search for it with getOrders first.',
     inputSchema: GetOrderDetailsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetOrderDetailsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const response = await fetchBackendService(`/order/${args.orderId}`, new URLSearchParams(), {

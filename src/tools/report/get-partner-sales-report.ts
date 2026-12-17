@@ -35,7 +35,7 @@ const getPartnerSalesReport = {
     description: 'Get sales, cost, profit and units sold per partner for completed orders. '
         + 'Only covers items supplied by partners. Sales and profit exclude order discounts and shipping fees.',
     inputSchema: GetPartnerSalesReportInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     // With paging on, the backend's totals only cover the current page
     handler: async (args: z.infer<typeof GetPartnerSalesReportInputSchema>, extra: any) =>
         fetchReport('/report/partnerSales', { ...args, unlimited: true }, GetPartnerSalesReportOutputSchema, extra),

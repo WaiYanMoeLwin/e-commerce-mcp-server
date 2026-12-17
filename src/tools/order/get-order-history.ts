@@ -43,7 +43,7 @@ const getOrderHistory = {
         + 'Includes unpaid and cancelled orders. totalSales sums every matching order, so it also counts unpaid and cancelled ones unless status is set to COMPLETED. '
         + `Use only one of these filters per call: ${exclusiveFilters.join(', ')}.`,
     inputSchema: GetOrderHistoryInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetOrderHistoryInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

@@ -42,7 +42,7 @@ const getPendingPayouts = {
         + `${SUMMARY_DESCRIPTION} `
         + 'Includes items from unpaid and unfinished orders unless status is set to COMPLETED.',
     inputSchema: GetPendingPayoutsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetPendingPayoutsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const { itemLimit, ...filters } = args;

@@ -16,7 +16,7 @@ const getConsignmentItemDetails = {
     description: 'Get one consignment request, including its variants and quantities, shipping, and who approved, rejected or cancelled it. '
         + 'To look up a request number, search for it with getConsignmentItems first.',
     inputSchema: GetConsignmentItemDetailsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetConsignmentItemDetailsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const response = await fetchBackendService(`/consignment-item/${args.consignmentItemId}`, new URLSearchParams(), {

@@ -1,11 +1,16 @@
 import { getBranches } from '@/tools/branch/get-branches.js';
 import { getConsignmentItemDetails } from '@/tools/consignment/get-consignment-item-details.js';
 import { getConsignmentItems } from '@/tools/consignment/get-consignment-items.js';
+import { cancelConsignmentRequests } from '@/tools/consignment/cancel-consignment-requests.js';
+import { reviewConsignmentRequests } from '@/tools/consignment/review-consignment-requests.js';
 import { getItemMovementLogs } from '@/tools/inventory/get-item-movement-logs.js';
 import { searchItemInventories } from '@/tools/inventory/search-item-inventories.js';
 import { getOrderDetails } from '@/tools/order/get-order-details.js';
 import { getOrderHistory } from '@/tools/order/get-order-history.js';
 import { getOrders } from '@/tools/order/get-orders.js';
+import { cancelOrder } from '@/tools/order/cancel-order.js';
+import { reviewOrderPayment } from '@/tools/order/review-order-payment.js';
+import { updateOrderStatus } from '@/tools/order/update-order-status.js';
 import { getPayoutDetails } from '@/tools/payout/get-payout-details.js';
 import { getPayouts } from '@/tools/payout/get-payouts.js';
 import { getPendingPayouts } from '@/tools/payout/get-pending-payouts.js';
@@ -45,10 +50,15 @@ export const tools = [
     getOrders,
     getOrderDetails,
     getOrderHistory,
+    updateOrderStatus,
+    cancelOrder,
+    reviewOrderPayment,
 
     // Consignment item tools
     getConsignmentItems,
     getConsignmentItemDetails,
+    reviewConsignmentRequests,
+    cancelConsignmentRequests,
 
     // Payout tools
     getPendingPayouts,

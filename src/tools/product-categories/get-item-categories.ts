@@ -37,7 +37,7 @@ const getItemCategories = {
     title: 'Get Item Categories',
     description: 'Get a list of item categories and their sub-categories with pagination support',
     inputSchema: GetItemCategoriesInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetItemCategoriesInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

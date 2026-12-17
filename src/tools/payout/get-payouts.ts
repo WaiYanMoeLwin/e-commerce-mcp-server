@@ -32,7 +32,7 @@ const getPayouts = {
         + `${SUMMARY_DESCRIPTION} `
         + 'totalPayout is the total of approved payouts only, whatever the status filter. For amounts not yet in a payout, use getPendingPayouts.',
     inputSchema: GetPayoutsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetPayoutsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const searchParams = new URLSearchParams();

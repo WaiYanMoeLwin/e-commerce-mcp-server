@@ -1,7 +1,7 @@
 import { config } from '@/config.js';
 import logger from '@/utils/logger.js';
 import { randomUUID } from 'crypto';
-import { SignJWT, importPKCS8 } from 'jose';
+import { SignJWT, createRemoteJWKSet, importPKCS8, jwtVerify } from 'jose';
 
 const privateKey = await importPKCS8(config.BACKEND_SERVICE_TOKEN, 'EdDSA');
 
@@ -39,12 +39,18 @@ export const getJwtExpiration = (jwt: string): number | null => {
     }
 }
 
-export const verifyJWK = async (jwt: string, jwk: any) => {
+// Created once: jose caches the key set and refetches it when a token's key is not in it
+const jwks = createRemoteJWKSet(new URL(config.AUTH_JWKS_URL ?? `${config.AUTH_ISSUER}/api/v1/oauth2/jwks`));
+
+export const verifyAccessToken = async (jwt: string) => {
     try {
-        const { importJWK, jwtVerify } = await import('jose');
-        const key = await importJWK(jwk, 'ES384');
-        const { payload } = await jwtVerify(jwt, key);
-        if (!payload.sub || !payload.role) {
+        // Only accept tokens our auth server issued for this MCP server
+        const { payload } = await jwtVerify(jwt, jwks, {
+            issuer: config.AUTH_ISSUER,
+            audience: `${config.MCP_RESOURCE}/mcp`,
+            algorithms: ['ES384'],
+        });
+        if (!payload.sub || typeof payload.role !== 'string') {
             logger.error('JWT payload missing required fields');
             return false;
         }
@@ -58,5 +64,5 @@ export const verifyJWK = async (jwt: string, jwk: any) => {
 export default {
     generateServiceToken,
     getJwtExpiration,
-    verifyJWK,
+    verifyAccessToken,
 }

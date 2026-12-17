@@ -16,7 +16,7 @@ const getSupplierDetails = {
     description: 'Get one staff or partner account, including its address and the POS terminals in its branch. '
         + 'inPos is true for the terminals the account is assigned to.',
     inputSchema: GetSupplierDetailsInputSchema,
-    // annotations: {readOnlyHint: true},
+    annotations: { readOnlyHint: true, openWorldHint: false },
     handler: async (args: z.infer<typeof GetSupplierDetailsInputSchema>, extra: any) => {
         const ctx = extra.http.authInfo.extra;
         const response = await fetchBackendService(`/supplier/${args.supplierId}`, new URLSearchParams(), {
