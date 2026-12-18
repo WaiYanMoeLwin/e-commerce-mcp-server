@@ -1,5 +1,7 @@
 # EcommChatbot MCP Server
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/waiyanmoelwin-e-commerce-mcp-server-awedgh?v=f75de5ca439e3cb61bba9f8d625e0f2e)](https://m8ven.ai/mcp/waiyanmoelwin-e-commerce-mcp-server-awedgh?s=readme)
+
 This is an MCP (Model Context Protocol) server. It lets an AI assistant work with a specific e-commerce backend: products, stock, orders, consignments, partner payouts and sales reports.
 
 Most tools only read data. The write tools can change orders, stock, consignments, payouts and products, but only after the user approves each change (see [Changing data](#changing-data)).
